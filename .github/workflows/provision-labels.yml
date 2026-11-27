@@ -1,0 +1,27 @@
+name: Provision registry labels
+
+on:
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  provision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Create or repair required registry labels
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh label create submission --color 1d76db --description "New Litho template registry submission" --force
+          gh label create template-update --color 1d76db --description "Candidate exact-commit update for a listed template" --force
+          gh label create validated --color 2da44e --description "Automated manifest, schema, and layout checks passed" --force
+          gh label create needs-fixes --color d1242f --description "Submission needs fixes before maintainer review" --force
+          gh label create security-needs-fixes --color b60205 --description "Automated security baseline found blocking issues" --force
+          gh label create security-review-required --color fbca04 --description "Automated security baseline flagged items for maintainer review" --force
+          gh label create approved-and-verified --color 2da44e --description "Approve and publish exact verified template snapshot to registry.json" --force
+          gh label create listed --color 8250df --description "Published in registry.json" --force

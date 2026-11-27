@@ -1,0 +1,54 @@
+name: Update a listed template
+description: Publish a newer verified commit or version for a template already listed in registry.json.
+title: "[Update]: "
+labels:
+  - template-update
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to update an already-listed Litho template to a newer upstream commit or semantic version.
+        The current `registry.json` entry stays pinned to its previous verified commit until this update passes automated validation, the security baseline, and maintainer approval.
+
+  - type: input
+    id: template-id
+    attributes:
+      label: Template ID
+      description: Canonical reverse-DNS ID of the listed template (io.github.<owner>.<repo>).
+      placeholder: io.github.username.template-my-document
+    validations:
+      required: true
+
+  - type: input
+    id: repository
+    attributes:
+      label: Repository URL
+      description: Public GitHub repository URL matching the listed template.
+      placeholder: https://github.com/username/template-my-document
+    validations:
+      required: true
+
+  - type: input
+    id: commit
+    attributes:
+      label: Target commit SHA (optional)
+      description: Optional full 40-character commit SHA to verify and pin. Leave blank to validate the current default branch HEAD.
+      placeholder: "0123456789abcdef0123456789abcdef01234567"
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Release notes
+      description: Summarize what changed in this version (new fields, shortcodes, layout fixes, etc.).
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Update checklist
+      options:
+        - label: I have updated the semantic version in manifest.json (if releasing a new version) and validated the template locally.
+          required: true
+        - label: I confirm that I own or have permission to publish this update and its bundled assets.
+          required: true
+        - label: I understand that approval verifies and pins the exact reviewed commit in registry.json.
+          required: true

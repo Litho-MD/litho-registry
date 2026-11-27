@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Browse the Litho Marketplace
+    url: https://marketplace.lithomd.tech
+    about: Check whether the template is already listed in the registry.
+  - name: Litho Template Authoring Docs
+    url: https://docs.lithomd.tech
+    about: Read the specification for manifest.json, schema.json, and declarative LaTeX templates.

@@ -1,0 +1,96 @@
+name: Submit a template
+description: Propose a public Litho template GitHub repository for the registry.
+title: "[Template]: "
+labels:
+  - submission
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing to the Litho template ecosystem. Keep your template source, examples, preview image, and documentation in your own public GitHub repository.
+
+        Before submitting, review [`SUBMISSION.md`](https://github.com/Litho-MD/litho-registry/blob/main/SUBMISSION.md) to verify your `manifest.json`, optional `schema.json`, LaTeX entrypoint (`{{body}}`), and vetted package usage.
+
+  - type: input
+    id: repository
+    attributes:
+      label: Repository URL
+      description: Public GitHub repository containing manifest.json and template/main.tex (or main.tex).
+      placeholder: https://github.com/username/template-my-document
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Select the primary document category for this template.
+      options:
+        - Academic & Thesis
+        - Assignment & Lab
+        - Book & Guide
+        - Notes & Study
+        - Paper & Journal
+        - Presentation
+        - Report & Proposal
+        - Resume & CV
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tags
+    attributes:
+      label: Tags
+      description: Select one to three reusable tags. Submissions with more than three tags are rejected.
+      multiple: true
+      options:
+        - academic
+        - assignment
+        - book
+        - cheat-sheet
+        - corporate
+        - cv
+        - documentation
+        - education
+        - fyp
+        - ieee
+        - kids
+        - lab-report
+        - notes
+        - paper
+        - proposal
+        - report
+        - science
+        - slides
+        - thesis
+        - tikz
+    validations:
+      required: true
+
+  - type: input
+    id: suggested-tag
+    attributes:
+      label: Suggest a missing tag
+      description: Optional. Suggest one lowercase kebab-case tag if none of the choices fits. Maintainers decide whether to add it.
+      placeholder: lab-manual
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Maintainer notes
+      description: Optional. Anything reviewers should know about custom shortcodes, fonts, bundled assets, or document layout.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission checklist
+      options:
+        - label: The repository is public and contains manifest.json, a LaTeX entrypoint with {{body}}, README.md, and a license.
+          required: true
+        - label: I have validated the template locally and confirmed it only uses declarative LaTeX and vetted packages.
+          required: true
+        - label: I confirm that I own or have permission to submit this template and its bundled assets and preview image.
+          required: true
+        - label: I understand that approval is for registry listing and verifies the exact reviewed commit.
+          required: true

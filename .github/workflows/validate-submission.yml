@@ -1,0 +1,225 @@
+name: Validate template submission
+
+on:
+  workflow_call:
+    inputs:
+      submission_kind:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  issues: read
+
+jobs:
+  validate:
+    if: >-
+      !github.event.issue.pull_request &&
+      github.event.issue.state == 'open'
+    concurrency:
+      group: issue-validation-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      should_continue: ${{ steps.current.outputs.should_continue }}
+      validation_result: ${{ steps.validation.outputs.validation_result }}
+      baseline_result: ${{ steps.validation.outputs.baseline_result }}
+      reports_artifact_name: ${{ steps.artifact-name.outputs.name }}
+    steps:
+      - name: Confirm issue is still open and unlisted
+        id: current
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          issue="$(gh api "repos/${GITHUB_REPOSITORY}/issues/${ISSUE_NUMBER}")"
+          if [ "$(jq -r '.state' <<< "$issue")" != "open" ] || \
+             jq -e '.labels | any(.name == "listed")' <<< "$issue" >/dev/null; then
+            echo "should_continue=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_continue=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out registry without persisted credentials
+        if: steps.current.outputs.should_continue == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        if: steps.current.outputs.should_continue == 'true'
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+
+      - name: Validate template package and run security baseline
+        if: steps.current.outputs.should_continue == 'true'
+        id: validation
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SUBMISSION_KIND: ${{ inputs.submission_kind }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          VALIDATION_REPORT_PATH: validation-report.md
+          BASELINE_REPORT_PATH: security-baseline-report.md
+          VALIDATION_METADATA_PATH: validation-metadata.json
+        run: |
+          set +e
+          node scripts/validate-submission.mjs
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ] && [ "$status" -ne 1 ]; then
+            echo "Validation could not complete safely (exit $status)." >&2
+            exit "$status"
+          fi
+
+      - name: Bundle validation reports
+        if: steps.current.outputs.should_continue == 'true'
+        id: artifact-name
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/validation-reports"
+          mkdir -p "$bundle"
+          cp validation-report.md "$bundle/validation-report.md"
+          if [ -f security-baseline-report.md ]; then
+            cp security-baseline-report.md "$bundle/security-baseline-report.md"
+          fi
+          (
+            cd "$bundle"
+            find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%P\0' \
+              | sort -z \
+              | xargs -0 sha256sum > SHA256SUMS
+          )
+          echo "name=validation-reports-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload validation reports
+        if: steps.current.outputs.should_continue == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ${{ steps.artifact-name.outputs.name }}
+          path: ${{ runner.temp }}/validation-reports
+          if-no-files-found: error
+          retention-days: 1
+
+  publish-feedback:
+    if: needs.validate.result == 'success' && needs.validate.outputs.should_continue == 'true'
+    needs: validate
+    concurrency:
+      group: issue-validation-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      issues: write
+    steps:
+      - name: Download validation reports
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ needs.validate.outputs.reports_artifact_name }}
+          path: ${{ runner.temp }}/validation-reports
+
+      - name: Verify report artifact integrity
+        run: |
+          set -euo pipefail
+          reports="$RUNNER_TEMP/validation-reports"
+          if [ -n "$(find "$reports" -type l -print -quit)" ]; then
+            echo "Validation report artifact contains a symbolic link." >&2
+            exit 1
+          fi
+          (cd "$reports" && sha256sum --check SHA256SUMS)
+
+      - name: Post feedback comments and sync labels
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          EXPECTED_TITLE: ${{ github.event.issue.title }}
+          EXPECTED_BODY: ${{ github.event.issue.body }}
+          SUBMISSION_KIND: ${{ inputs.submission_kind }}
+          VALIDATION_RESULT: ${{ needs.validate.outputs.validation_result }}
+          BASELINE_RESULT: ${{ needs.validate.outputs.baseline_result }}
+        run: |
+          set -euo pipefail
+          reports="$RUNNER_TEMP/validation-reports"
+
+          live_issue="$(gh api "repos/${GITHUB_REPOSITORY}/issues/${ISSUE_NUMBER}")"
+          if [ "$(jq -r '.state' <<< "$live_issue")" != "open" ] || \
+             jq -e '.labels | any(.name == "listed")' <<< "$live_issue" >/dev/null; then
+            echo "Issue is closed or already listed; skipping stale feedback."
+            exit 0
+          fi
+
+          live_title="$(jq -r '.title' <<< "$live_issue")"
+          live_body_sha="$(jq -j '.body // ""' <<< "$live_issue" | sha256sum | awk '{print $1}')"
+          expected_body_sha="$(printf '%s' "$EXPECTED_BODY" | sha256sum | awk '{print $1}')"
+          if [ "$live_title" != "$EXPECTED_TITLE" ] || [ "$live_body_sha" != "$expected_body_sha" ]; then
+            echo "Issue changed after validation started; skipping stale feedback."
+            exit 0
+          fi
+
+          # Upsert the bot validation report comment.
+          existing_comment_id="$(
+            gh api "repos/${GITHUB_REPOSITORY}/issues/${ISSUE_NUMBER}/comments?per_page=100" \
+              --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | contains("<!-- litho-registry-validation -->")))] | last | .id // ""'
+          )"
+          if [ -n "$existing_comment_id" ]; then
+            jq -Rs '{body: .}' "$reports/validation-report.md" \
+              | gh api --method PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${existing_comment_id}" --input - >/dev/null
+          else
+            gh issue comment "$ISSUE_NUMBER" --body-file "$reports/validation-report.md" >/dev/null
+          fi
+
+          # Post fresh security baseline report comment so each reviewed commit has an immutable audit record.
+          if [ -f "$reports/security-baseline-report.md" ]; then
+            gh issue comment "$ISSUE_NUMBER" --body-file "$reports/security-baseline-report.md" >/dev/null
+          fi
+
+          # Sync labels cleanly.
+          type_label="submission"
+          if [ "$SUBMISSION_KIND" = "update" ]; then
+            type_label="template-update"
+          fi
+
+          has_label() {
+            jq -e --arg name "$1" '.labels | any(.name == $name)' <<< "$live_issue" >/dev/null
+          }
+          add_label() {
+            if ! has_label "$1"; then
+              gh issue edit "$ISSUE_NUMBER" --add-label "$1" >/dev/null
+            fi
+          }
+          remove_label() {
+            if has_label "$1"; then
+              gh api --method DELETE "repos/${GITHUB_REPOSITORY}/issues/${ISSUE_NUMBER}/labels/$1" >/dev/null || true
+            fi
+          }
+
+          add_label "$type_label"
+          if [ "$VALIDATION_RESULT" = "validated" ]; then
+            add_label validated
+            remove_label needs-fixes
+            if [ "$BASELINE_RESULT" = "needs-fixes" ]; then
+              add_label security-needs-fixes
+              remove_label security-review-required
+              remove_label approved-and-verified
+            elif [ "$BASELINE_RESULT" = "review-required" ]; then
+              add_label security-review-required
+              remove_label security-needs-fixes
+            else
+              remove_label security-needs-fixes
+              remove_label security-review-required
+            fi
+          else
+            add_label needs-fixes
+            remove_label validated
+            remove_label security-needs-fixes
+            remove_label security-review-required
+            remove_label approved-and-verified
+          fi

@@ -1,0 +1,113 @@
+name: Route template issue automation
+
+on:
+  issues:
+    types: [opened, edited, reopened, labeled]
+
+permissions: {}
+
+jobs:
+  route:
+    if: >-
+      !github.event.issue.pull_request &&
+      github.event.issue.state == 'open' &&
+      ((github.event.action == 'opened' || github.event.action == 'edited' || github.event.action == 'reopened') &&
+        (startsWith(github.event.issue.title, '[Template]:') ||
+         startsWith(github.event.issue.title, '[Update]:') ||
+         contains(github.event.issue.labels.*.name, 'submission') ||
+         contains(github.event.issue.labels.*.name, 'template-update')) ||
+       (github.event.action == 'labeled' &&
+        (github.event.label.name == 'submission' ||
+         github.event.label.name == 'template-update' ||
+         github.event.label.name == 'approved-and-verified')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    outputs:
+      target: ${{ steps.select.outputs.target }}
+      kind: ${{ steps.select.outputs.kind }}
+    steps:
+      - name: Select one issue workflow
+        id: select
+        env:
+          EVENT_ACTION: ${{ github.event.action }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_LABELS: ${{ toJSON(github.event.issue.labels.*.name) }}
+          LABEL_NAME: ${{ github.event.label.name }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from "node:fs";
+
+          const action = process.env.EVENT_ACTION || "";
+          const title = process.env.ISSUE_TITLE || "";
+          const labelName = process.env.LABEL_NAME || "";
+          const runAttempt = Number(process.env.RUN_ATTEMPT || "0");
+
+          let labels = [];
+          try {
+            const parsed = JSON.parse(process.env.ISSUE_LABELS || "[]");
+            if (Array.isArray(parsed)) labels = parsed.filter((x) => typeof x === "string");
+          } catch {
+            labels = [];
+          }
+
+          const hasLabel = (name) => labels.includes(name);
+          const isSubmission = title.startsWith("[Template]:") || hasLabel("submission");
+          const isUpdate = title.startsWith("[Update]:") || hasLabel("template-update");
+
+          let target = "ignored";
+          let kind = "submission";
+
+          if (hasLabel("listed")) {
+            target = "ignored";
+          } else if (action === "labeled") {
+            if (labelName === "approved-and-verified" && runAttempt === 1 && (hasLabel("submission") || hasLabel("template-update"))) {
+              if (!(hasLabel("submission") && hasLabel("template-update"))) {
+                target = "publication";
+                kind = hasLabel("template-update") ? "update" : "submission";
+              }
+            } else if (labelName === "submission" && !isUpdate) {
+              target = "validation";
+              kind = "submission";
+            } else if (labelName === "template-update" && !isSubmission) {
+              target = "validation";
+              kind = "update";
+            }
+          } else if (action === "opened" || action === "edited" || action === "reopened") {
+            if (isSubmission && isUpdate) {
+              target = "ignored";
+            } else if (isSubmission) {
+              target = "validation";
+              kind = "submission";
+            } else if (isUpdate) {
+              target = "validation";
+              kind = "update";
+            }
+          }
+
+          appendFileSync(process.env.GITHUB_OUTPUT, `target=${target}\nkind=${kind}\n`);
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Issue automation route: \`${target}\` (kind: \`${kind}\`).\n`);
+          NODE
+
+  validate:
+    if: needs.route.outputs.target == 'validation'
+    needs: route
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    uses: ./.github/workflows/validate-submission.yml
+    with:
+      submission_kind: ${{ needs.route.outputs.kind }}
+
+  approve:
+    if: needs.route.outputs.target == 'publication'
+    needs: route
+    permissions:
+      actions: read
+      contents: write
+      issues: write
+    uses: ./.github/workflows/approve-submission.yml
+    with:
+      submission_kind: ${{ needs.route.outputs.kind }}

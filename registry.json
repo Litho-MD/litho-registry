@@ -1,0 +1,40 @@
+{
+  "$schema": "./schemas/registry.schema.json",
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-27T11:30:00.000Z",
+  "categories": [
+    "Academic & Thesis",
+    "Assignment & Lab",
+    "Book & Guide",
+    "Notes & Study",
+    "Paper & Journal",
+    "Presentation",
+    "Report & Proposal",
+    "Resume & CV",
+    "Other"
+  ],
+  "tags": [
+    "academic",
+    "assignment",
+    "book",
+    "cheat-sheet",
+    "corporate",
+    "cv",
+    "documentation",
+    "education",
+    "fyp",
+    "ieee",
+    "kids",
+    "lab-report",
+    "notes",
+    "paper",
+    "proposal",
+    "report",
+    "science",
+    "slides",
+    "thesis",
+    "tikz"
+  ],
+  "retiredTemplateIds": [],
+  "templates": []
+}

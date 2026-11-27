@@ -1,0 +1,15 @@
+{
+  "name": "@litho-md/litho-registry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Curated JSON template registry and automated submission workflows for Litho.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate:registry": "node scripts/registry.mjs --check",
+    "test": "node --test"
+  }
+}

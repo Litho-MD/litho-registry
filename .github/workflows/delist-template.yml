@@ -1,0 +1,61 @@
+name: Delist template
+
+on:
+  workflow_dispatch:
+    inputs:
+      template_id:
+        description: Canonical template ID to delist (e.g. io.github.owner.repo)
+        required: true
+        type: string
+      reason:
+        description: Reason for delisting (recorded in commit message)
+        required: true
+        type: string
+      retire_id:
+        description: Permanently retire this template ID so it cannot be re-submitted
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: registry-writes
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  delist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+
+      - name: Remove template from registry.json
+        env:
+          TEMPLATE_ID: ${{ inputs.template_id }}
+          RETIRE_ID: ${{ inputs.retire_id }}
+        run: node scripts/delist-template.mjs
+
+      - name: Validate updated registry
+        run: npm test && npm run validate:registry
+
+      - name: Commit and push delisting
+        env:
+          TEMPLATE_ID: ${{ inputs.template_id }}
+          REASON: ${{ inputs.reason }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry.json
+          git commit -m "Delist ${TEMPLATE_ID}" -m "${REASON}"
+          git push origin HEAD:main
