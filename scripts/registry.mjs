@@ -195,8 +195,8 @@ export function validateRegistryObject(registry) {
     if (!categorySet.has(tpl.category)) {
       errors.push(`${prefix} category "${tpl.category}" is not in registry categories.`);
     }
-    if (!Array.isArray(tpl.tags) || tpl.tags.length < 1 || tpl.tags.length > 3) {
-      errors.push(`${prefix} tags must contain 1..3 items.`);
+    if (!Array.isArray(tpl.tags) || tpl.tags.length < 1 || tpl.tags.length > 4) {
+      errors.push(`${prefix} tags must contain 1..4 items.`);
     } else {
       for (const tag of tpl.tags) {
         if (!tagSet.has(tag)) {

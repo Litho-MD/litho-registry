@@ -49,7 +49,7 @@ Every `.tex`, `.sty`, `.cls` file and every `schema.json` template string (`shor
 When filling out the [submission form](https://github.com/Litho-MD/litho-registry/issues/new?template=submit-template.yml):
 
 - Choose **1 Category** from the dropdown list.
-- Choose **1 to 3 Tags** from the dropdown list (submissions with more than 3 tags are rejected).
+- Choose **1 to 4 Tags** from the dropdown list (submissions with more than 4 tags are rejected).
 - Optionally suggest a missing tag in the **Suggest a missing tag** field for maintainer consideration.
 
 ## 5. Review & Publication Lifecycle

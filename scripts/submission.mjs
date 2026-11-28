@@ -34,7 +34,7 @@ export const ALLOWED_TAGS = Object.freeze([
   "thesis",
 ]);
 
-export const MAX_SUBMISSION_TAGS = 3;
+export const MAX_SUBMISSION_TAGS = 4;
 
 export const SUBMISSION_CHECKLIST = Object.freeze([
   "The repository is public and contains manifest.json, a LaTeX entrypoint with {{body}}, README.md, and a license.",
@@ -132,7 +132,7 @@ function normalizeTag(raw) {
 function parseTags(rawTags) {
   const cleaned = normalizeOptional(rawTags);
   if (!cleaned) {
-    throw new SubmissionFormatError("tags-missing", "Select between 1 and 3 tags.");
+    throw new SubmissionFormatError("tags-missing", `Select between 1 and ${MAX_SUBMISSION_TAGS} tags.`);
   }
 
   const rawParts = cleaned
@@ -142,7 +142,7 @@ function parseTags(rawTags) {
 
   const unique = [...new Set(rawParts)];
   if (unique.length === 0) {
-    throw new SubmissionFormatError("tags-missing", "Select between 1 and 3 tags.");
+    throw new SubmissionFormatError("tags-missing", `Select between 1 and ${MAX_SUBMISSION_TAGS} tags.`);
   }
   if (unique.length > MAX_SUBMISSION_TAGS) {
     throw new SubmissionFormatError(

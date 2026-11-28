@@ -42,7 +42,7 @@ body:
     id: tags
     attributes:
       label: Tags
-      description: Select one to three reusable tags. Submissions with more than three tags are rejected.
+      description: Select one to four reusable tags. Submissions with more than four tags are rejected.
       multiple: true
       options:
         - academic

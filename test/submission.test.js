@@ -107,9 +107,15 @@ test("parseSubmissionIssue parses a valid submission issue", () => {
 });
 
 test("parseSubmissionIssue enforces tag limits, taxonomy, and checklist", () => {
+  const fourTags = parseSubmissionIssue({
+    title: "[Template]: Four Tags",
+    body: buildSubmissionBody({ tags: "academic, thesis, report, science" }),
+  });
+  assert.deepEqual(fourTags.tags, ["academic", "report", "science", "thesis"]);
+
   assert.throws(
-    () => parseSubmissionIssue({ title: "[Template]: Test", body: buildSubmissionBody({ tags: "academic, thesis, report, science" }) }),
-    /at most 3 tags/,
+    () => parseSubmissionIssue({ title: "[Template]: Test", body: buildSubmissionBody({ tags: "academic, thesis, report, science, education" }) }),
+    /at most 4 tags/,
   );
   assert.throws(
     () => parseSubmissionIssue({ title: "[Template]: Test", body: buildSubmissionBody({ tags: "unknown-tag" }) }),
