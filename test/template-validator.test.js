@@ -17,7 +17,7 @@ const TINY_PNG = Buffer.from([
 test("validateManifestObject enforces canonical Litho manifest schema", () => {
   assert.deepEqual(
     validateManifestObject({
-      $schema: "https://litho-md.github.io/schemas/manifest.schema.json",
+      $schema: "https://lithomd.tech/schemas/manifest.schema.json",
       name: "Clean Report",
       version: "1.2.3-beta.1",
       description: "A clean report template.",
@@ -26,13 +26,15 @@ test("validateManifestObject enforces canonical Litho manifest schema", () => {
   );
 
   const bad = validateManifestObject({
+    id: "io.github.example.clean-report",
     name: "A",
     version: "v1.0",
     description: "ok",
     extraKey: true,
     schema: "../escape.json",
   });
-  assert.equal(bad.length, 4);
+  assert.equal(bad.length, 5);
+  assert.ok(bad.some((e) => e.includes('"id"')));
 });
 
 test("validateSchemaObject validates fields, shortcodes, and packages", () => {

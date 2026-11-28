@@ -28,7 +28,7 @@ For example, `https://github.com/Litho-MD/template-uet-thesis` becomes `io.githu
 
 ```json
 {
-  "$schema": "https://litho-md.github.io/schemas/manifest.schema.json",
+  "$schema": "https://lithomd.tech/schemas/manifest.schema.json",
   "name": "My Technical Report",
   "version": "1.0.0",
   "description": "Clean technical report template with callouts and syntax-highlighted code."

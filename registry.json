@@ -1,5 +1,5 @@
 {
-  "$schema": "./schemas/registry.schema.json",
+  "$schema": "https://lithomd.tech/schemas/registry.schema.json",
   "schemaVersion": 1,
   "updatedAt": "2026-11-27T11:30:00.000Z",
   "categories": [
@@ -22,9 +22,6 @@
     "cv",
     "documentation",
     "education",
-    "fyp",
-    "ieee",
-    "kids",
     "lab-report",
     "notes",
     "paper",
@@ -32,8 +29,7 @@
     "report",
     "science",
     "slides",
-    "thesis",
-    "tikz"
+    "thesis"
   ],
   "retiredTemplateIds": [],
   "templates": []

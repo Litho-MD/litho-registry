@@ -17,7 +17,7 @@ const ROOT = resolve(import.meta.dirname, "..");
 function buildSubmissionBody({
   repo = "https://github.com/Litho-MD/template-uet-thesis",
   category = "Academic & Thesis",
-  tags = "academic, thesis, fyp",
+  tags = "academic, thesis, report",
   suggestedTag = "_No response_",
   notes = "_No response_",
   checklist = SUBMISSION_CHECKLIST,
@@ -101,14 +101,14 @@ test("parseSubmissionIssue parses a valid submission issue", () => {
   assert.equal(parsed.kind, "submission");
   assert.equal(parsed.repository.templateId, "io.github.litho-md.template-uet-thesis");
   assert.equal(parsed.category, "Academic & Thesis");
-  assert.deepEqual(parsed.tags, ["academic", "fyp", "thesis"]);
+  assert.deepEqual(parsed.tags, ["academic", "report", "thesis"]);
   assert.equal(parsed.suggestedTag, "");
   assert.equal(parsed.notes, "");
 });
 
 test("parseSubmissionIssue enforces tag limits, taxonomy, and checklist", () => {
   assert.throws(
-    () => parseSubmissionIssue({ title: "[Template]: Test", body: buildSubmissionBody({ tags: "academic, thesis, fyp, science" }) }),
+    () => parseSubmissionIssue({ title: "[Template]: Test", body: buildSubmissionBody({ tags: "academic, thesis, report, science" }) }),
     /at most 3 tags/,
   );
   assert.throws(

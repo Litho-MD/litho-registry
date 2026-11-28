@@ -24,9 +24,6 @@ export const ALLOWED_TAGS = Object.freeze([
   "cv",
   "documentation",
   "education",
-  "fyp",
-  "ieee",
-  "kids",
   "lab-report",
   "notes",
   "paper",
@@ -35,7 +32,6 @@ export const ALLOWED_TAGS = Object.freeze([
   "science",
   "slides",
   "thesis",
-  "tikz",
 ]);
 
 export const MAX_SUBMISSION_TAGS = 3;
