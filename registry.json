@@ -1,7 +1,7 @@
 {
   "$schema": "https://lithomd.tech/schemas/registry.schema.json",
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27T11:30:00.000Z",
+  "updatedAt": "2026-11-28T15:57:21.519Z",
   "categories": [
     "Academic & Thesis",
     "Assignment & Lab",
@@ -32,5 +32,100 @@
     "thesis"
   ],
   "retiredTemplateIds": [],
-  "templates": []
+  "templates": [
+    {
+      "id": "io.github.litho-md.template-uet-thesis",
+      "name": "UET Thesis & FYP Document",
+      "version": "1.0.0",
+      "description": "Official UET thesis, design document, and FYP report template.",
+      "category": "Academic & Thesis",
+      "tags": [
+        "academic",
+        "documentation",
+        "education",
+        "thesis"
+      ],
+      "repo": "Litho-MD/template-uet-thesis",
+      "repoUrl": "https://github.com/Litho-MD/template-uet-thesis",
+      "owner": "Litho-MD",
+      "defaultBranch": "main",
+      "commit": "6c7ad8bd586d22213151b69b30db3c913c1fa0fb",
+      "entrypoint": "template/main.tex",
+      "schemaPath": "schema.json",
+      "previewUrl": "https://raw.githubusercontent.com/Litho-MD/template-uet-thesis/6c7ad8bd586d22213151b69b30db3c913c1fa0fb/preview.png",
+      "license": "MIT",
+      "stars": 0,
+      "archived": false,
+      "packages": [
+        "adjustbox",
+        "amsfonts",
+        "amsmath",
+        "amssymb",
+        "amsthm",
+        "array",
+        "booktabs",
+        "caption",
+        "enumitem",
+        "fancyhdr",
+        "float",
+        "fontenc",
+        "geometry",
+        "graphicx",
+        "hyphenat",
+        "inputenc",
+        "listings",
+        "lmodern",
+        "longtable",
+        "microtype",
+        "setspace",
+        "tabularx",
+        "titlesec",
+        "url",
+        "xcolor",
+        "xltabular"
+      ],
+      "fields": [
+        "abstract",
+        "acknowledgements",
+        "authors",
+        "declaration",
+        "dedication",
+        "department",
+        "document_type",
+        "keywords",
+        "project_type",
+        "session",
+        "show_lof",
+        "show_logo",
+        "show_lot",
+        "show_toc",
+        "subject",
+        "subtitle",
+        "supervisor",
+        "title",
+        "university"
+      ],
+      "shortcodes": [
+        "abbreviations",
+        "abstract",
+        "acknowledgements",
+        "certification",
+        "declaration",
+        "dedication"
+      ],
+      "addedAt": "2026-11-28T15:57:21.519Z",
+      "updatedAt": "2026-11-28T15:57:21.519Z",
+      "submissionIssue": 1,
+      "verification": {
+        "status": "verified",
+        "commit": "6c7ad8bd586d22213151b69b30db3c913c1fa0fb",
+        "scannedAt": "2026-11-28T15:57:21.383Z",
+        "baselineVersion": 1,
+        "outcome": "passed",
+        "evidenceSha256": "9343b98853add603ce70cde91aad8ca1e3bee275ca8437a5ba6371abd01642c1",
+        "approvedBy": "abdxdev",
+        "approvedAt": "2026-11-28T15:57:21.519Z"
+      }
+    }
+  ]
 }
