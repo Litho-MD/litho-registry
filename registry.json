@@ -1,7 +1,7 @@
 {
   "$schema": "https://lithomd.tech/schemas/registry.schema.json",
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28T15:57:21.519Z",
+  "updatedAt": "2026-11-28T17:27:57.200Z",
   "categories": [
     "Academic & Thesis",
     "Assignment & Lab",
@@ -114,17 +114,17 @@
         "dedication"
       ],
       "addedAt": "2026-11-28T15:57:21.519Z",
-      "updatedAt": "2026-11-28T15:57:21.519Z",
-      "submissionIssue": 1,
+      "updatedAt": "2026-11-28T17:27:57.200Z",
+      "submissionIssue": 2,
       "verification": {
         "status": "verified",
         "commit": "6c7ad8bd586d22213151b69b30db3c913c1fa0fb",
-        "scannedAt": "2026-11-28T15:57:21.383Z",
+        "scannedAt": "2026-11-28T17:27:57.195Z",
         "baselineVersion": 1,
         "outcome": "passed",
         "evidenceSha256": "9343b98853add603ce70cde91aad8ca1e3bee275ca8437a5ba6371abd01642c1",
         "approvedBy": "abdxdev",
-        "approvedAt": "2026-11-28T15:57:21.519Z"
+        "approvedAt": "2026-11-28T17:27:57.200Z"
       }
     }
   ]
