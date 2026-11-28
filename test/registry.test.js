@@ -8,6 +8,18 @@ import {
 } from "../scripts/registry.mjs";
 import { ALLOWED_CATEGORIES, ALLOWED_TAGS } from "../scripts/submission.mjs";
 
+function makeEmptyRegistry() {
+  return {
+    $schema: "https://lithomd.tech/schemas/registry.schema.json",
+    schemaVersion: 1,
+    updatedAt: "2026-11-27T11:30:00.000Z",
+    categories: [...ALLOWED_CATEGORIES],
+    tags: [...ALLOWED_TAGS],
+    retiredTemplateIds: [],
+    templates: [],
+  };
+}
+
 function makeEntry(id, repo, version = "1.0.0") {
   const commit = "1".repeat(40);
   const ts = "2026-11-27T12:00:00.000Z";
@@ -55,8 +67,8 @@ test("repository registry.json is valid and matches taxonomy constants", async (
   assert.deepEqual(registry.tags, [...ALLOWED_TAGS]);
 });
 
-test("upsertTemplateEntry sorts deterministically and preserves addedAt on update", async () => {
-  const base = await readRegistry();
+test("upsertTemplateEntry sorts deterministically and preserves addedAt on update", () => {
+  const base = makeEmptyRegistry();
   const entryB = makeEntry("io.github.litho-md.template-uet-thesis", "Litho-MD/template-uet-thesis", "1.0.0");
   const entryA = makeEntry("io.github.litho-md.template-kids-physics", "Litho-MD/template-kids-physics", "1.0.0");
 
@@ -75,8 +87,8 @@ test("upsertTemplateEntry sorts deterministically and preserves addedAt on updat
   assert.equal(found.updatedAt, "2026-11-28T00:00:00.000Z");
 });
 
-test("delistTemplateEntry removes template and prevents re-listing retired IDs", async () => {
-  const base = await readRegistry();
+test("delistTemplateEntry removes template and prevents re-listing retired IDs", () => {
+  const base = makeEmptyRegistry();
   const entry = makeEntry("io.github.litho-md.template-uet-thesis", "Litho-MD/template-uet-thesis");
   const listed = upsertTemplateEntry(base, entry, { now: "2026-11-27T12:00:00.000Z" });
 
