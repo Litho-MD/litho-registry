@@ -48,6 +48,9 @@ export function normalizeRegistry(registry) {
         packages: [...new Set(tpl.packages)].sort(),
         fields: [...new Set(tpl.fields)].sort(),
         shortcodes: [...new Set(tpl.shortcodes)].sort(),
+        previewImages: Array.isArray(tpl.previewImages)
+          ? [...new Set(tpl.previewImages)]
+          : [],
       }))
       .sort((a, b) => a.id.localeCompare(b.id)),
   };
@@ -132,7 +135,7 @@ export function validateRegistryObject(registry) {
     "commit",
     "entrypoint",
     "schemaPath",
-    "previewUrl",
+    "previewImages",
     "license",
     "stars",
     "archived",
@@ -231,8 +234,18 @@ export function validateRegistryObject(registry) {
     if (tpl.schemaPath !== null && typeof tpl.schemaPath !== "string") {
       errors.push(`${prefix} schemaPath must be a string or null.`);
     }
-    if (tpl.previewUrl !== null && (typeof tpl.previewUrl !== "string" || !tpl.previewUrl.startsWith("https://"))) {
-      errors.push(`${prefix} previewUrl must be an https:// URL or null.`);
+    if (!Array.isArray(tpl.previewImages) || tpl.previewImages.length > 6) {
+      errors.push(`${prefix} previewImages must be an array of at most 6 ordered preview URLs.`);
+    } else {
+      const seenPreviews = new Set(tpl.previewImages);
+      if (seenPreviews.size !== tpl.previewImages.length) {
+        errors.push(`${prefix} previewImages contains duplicate URLs.`);
+      }
+      for (const url of tpl.previewImages) {
+        if (typeof url !== "string" || !url.startsWith("https://")) {
+          errors.push(`${prefix} previewImages entries must be https:// URLs.`);
+        }
+      }
     }
     if (typeof tpl.license !== "string" || !tpl.license) {
       errors.push(`${prefix} license is required.`);

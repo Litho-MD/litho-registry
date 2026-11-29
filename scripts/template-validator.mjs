@@ -23,10 +23,25 @@ const SHORTCODE_ALLOWED_KEYS = new Set(["kind", "description", "params", "latex_
 const PARAM_ALLOWED_KEYS = new Set(["type", "required", "default", "enum", "description"]);
 const PARAM_TYPES = new Set(["string", "number", "boolean", "asset"]);
 
-const PREVIEW_CANDIDATES = ["preview.png", "preview.jpg", "preview.jpeg", "preview.webp"];
+const PREVIEW_EXTENSIONS = ["png", "jpg", "jpeg", "webp"];
+const MAX_PREVIEW_FRAMES = 6;
 const MAX_PREVIEW_BYTES = 10 * 1024 * 1024;
 const README_RE = /^readme(?:\.md|\.markdown|\.txt)?$/i;
 const LICENSE_RE = /^(?:license|licence|copying)(?:\.md|\.txt)?$/i;
+
+/**
+ * Ordered preview filenames: page 1 stays at `preview.*`; extras are
+ * `preview-2.*`, `preview-3.*`, ... so existing repositories keep working.
+ */
+function previewCandidates() {
+  const candidates = PREVIEW_EXTENSIONS.map((ext) => `preview.${ext}`);
+  for (let page = 2; page <= MAX_PREVIEW_FRAMES; page += 1) {
+    for (const ext of PREVIEW_EXTENSIONS) {
+      candidates.push(`preview-${page}.${ext}`);
+    }
+  }
+  return candidates;
+}
 
 async function isFile(filePath) {
   try {
@@ -339,22 +354,33 @@ export async function validateTemplateDirectory(
     resolvedLicense = "Custom";
   }
 
-  // 6. Preview image (optional, validated if present)
-  let previewFile = null;
-  for (const candidate of PREVIEW_CANDIDATES) {
+  // 6. Preview images (optional, validated if present)
+  const previewFiles = [];
+  for (const candidate of previewCandidates()) {
     const candidatePath = join(templateDir, candidate);
-    if (await isFile(candidatePath)) {
-      const buf = await readFile(candidatePath);
-      if (buf.byteLength > MAX_PREVIEW_BYTES) {
-        errors.push(`${candidate} exceeds the ${MAX_PREVIEW_BYTES / (1024 * 1024)} MB preview size limit.`);
-      } else if (!isValidImageBuffer(buf, candidate)) {
-        errors.push(`${candidate} is not a valid image matching its file extension.`);
-      } else {
-        previewFile = candidate;
-      }
-      break;
+    if (!(await isFile(candidatePath))) continue;
+
+    const buf = await readFile(candidatePath);
+    if (buf.byteLength > MAX_PREVIEW_BYTES) {
+      errors.push(`${candidate} exceeds the ${MAX_PREVIEW_BYTES / (1024 * 1024)} MB preview size limit.`);
+    } else if (!isValidImageBuffer(buf, candidate)) {
+      errors.push(`${candidate} is not a valid image matching its file extension.`);
+    } else {
+      previewFiles.push(candidate);
     }
   }
+
+  const overflowingPreviews = rootEntries.filter((name) => {
+    const match = /^preview-(\d+)\.(png|jpe?g|webp)$/i.exec(name);
+    return match && Number(match[1]) > MAX_PREVIEW_FRAMES;
+  });
+  if (overflowingPreviews.length > 0) {
+    warnings.push(
+      `Only the first ${MAX_PREVIEW_FRAMES} preview frames are listed; extra files (${overflowingPreviews.join(", ")}) are ignored.`,
+    );
+  }
+
+  const previewFile = previewFiles[0] ?? null;
   if (!previewFile) {
     warnings.push("No root preview image (preview.png) found; adding one is recommended for marketplace listings.");
   }
@@ -387,6 +413,7 @@ export async function validateTemplateDirectory(
       entrypoint,
       schemaPath,
       previewFile,
+      previewFiles,
       license: resolvedLicense || "Unknown",
       packages: [...packageSet].sort(),
       fields,

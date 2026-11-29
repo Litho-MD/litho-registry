@@ -18,7 +18,7 @@ Each entry in `templates` is identified by its canonical GitHub reverse-DNS ID (
 
 Keep your template code, releases, and documentation in your own public GitHub repository, then open a [Template Submission issue](https://github.com/Litho-MD/litho-registry/issues/new?template=submit-template.yml).
 
-1. **Automated Validation & Security Baseline**: Opening or editing a submission triggers automated validation of your repository layout, `manifest.json`, optional `schema.json`, `{{body}}` hook, license, README, preview image, and a static LaTeX security scan (vetted CTAN package allowlist + forbidden primitive scanner matching `Litho-MD/litho`).
+1. **Automated Validation & Security Baseline**: Opening or editing a submission triggers automated validation of your repository layout, `manifest.json`, optional `schema.json`, `{{body}}` hook, license, README, preview images (`preview.png` plus optional numbered extras), and a static LaTeX security scan (vetted CTAN package allowlist + forbidden primitive scanner matching `Litho-MD/litho`).
 2. **Maintainer Review & Approval**: Once validation passes (`validated` label) and there are no blocking security findings, a maintainer reviews the report and applies the `approved-and-verified` label.
 3. **Exact-Commit Publication**: The approval workflow verifies maintainer permissions, confirms the issue and upstream commit have not changed since validation, re-runs validation and the security scan on that exact commit SHA, updates `registry.json`, runs the test suite, commits to `main`, adds the `listed` label, and closes the issue.
 

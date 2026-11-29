@@ -10,7 +10,7 @@ import { ALLOWED_CATEGORIES, ALLOWED_TAGS } from "../scripts/submission.mjs";
 
 function makeEmptyRegistry() {
   return {
-    $schema: "https://lithomd.tech/schemas/registry.schema.json",
+    $schema: "https://raw.githubusercontent.com/Litho-MD/litho-registry/main/schemas/registry.schema.json",
     schemaVersion: 1,
     updatedAt: "2026-11-27T11:30:00.000Z",
     categories: [...ALLOWED_CATEGORIES],
@@ -37,7 +37,7 @@ function makeEntry(id, repo, version = "1.0.0") {
     commit,
     entrypoint: "template/main.tex",
     schemaPath: "schema.json",
-    previewUrl: `https://raw.githubusercontent.com/${repo}/${commit}/preview.png`,
+    previewImages: [`https://raw.githubusercontent.com/${repo}/${commit}/preview.png`],
     license: "MIT",
     stars: 5,
     archived: false,
@@ -85,6 +85,42 @@ test("upsertTemplateEntry sorts deterministically and preserves addedAt on updat
   assert.equal(found.version, "1.1.0");
   assert.equal(found.addedAt, "2026-11-27T12:00:00.000Z");
   assert.equal(found.updatedAt, "2026-11-28T00:00:00.000Z");
+});
+
+test("previewImages requires an ordered list of https frames", () => {
+  const base = makeEmptyRegistry();
+  const entry = makeEntry("io.github.litho-md.template-notes", "Litho-MD/template-notes");
+  const commit = entry.commit;
+  const frames = [
+    `https://raw.githubusercontent.com/Litho-MD/template-notes/${commit}/preview.png`,
+    `https://raw.githubusercontent.com/Litho-MD/template-notes/${commit}/preview-2.png`,
+    `https://raw.githubusercontent.com/Litho-MD/template-notes/${commit}/preview-3.png`,
+  ];
+
+  const withFrames = upsertTemplateEntry(base, { ...entry, previewImages: frames });
+  assert.deepEqual(validateRegistryObject(withFrames), []);
+  assert.deepEqual(withFrames.templates[0].previewImages, frames);
+
+  const duplicate = {
+    ...base,
+    templates: [{ ...entry, previewImages: [frames[0], frames[0]] }],
+  };
+  assert.ok(validateRegistryObject(duplicate).some((e) => e.includes("duplicate")));
+
+  const insecure = upsertTemplateEntry(base, {
+    ...entry,
+    previewImages: ["http://example.com/preview-2.png"],
+  });
+  assert.ok(validateRegistryObject(insecure).some((e) => e.includes("https://")));
+
+  const tooMany = upsertTemplateEntry(base, {
+    ...entry,
+    previewImages: Array.from(
+      { length: 7 },
+      (_, i) => `https://raw.githubusercontent.com/Litho-MD/template-notes/${commit}/preview-${i + 1}.png`,
+    ),
+  });
+  assert.ok(validateRegistryObject(tooMany).some((e) => e.includes("at most 6")));
 });
 
 test("delistTemplateEntry removes template and prevents re-listing retired IDs", () => {

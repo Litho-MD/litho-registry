@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lithomd.tech/schemas/registry.schema.json",
+  "$id": "https://raw.githubusercontent.com/Litho-MD/litho-registry/main/schemas/registry.schema.json",
   "title": "Litho Template Registry",
   "type": "object",
   "required": ["schemaVersion", "updatedAt", "categories", "tags", "retiredTemplateIds", "templates"],
@@ -44,7 +44,7 @@
           "commit",
           "entrypoint",
           "schemaPath",
-          "previewUrl",
+          "previewImages",
           "license",
           "stars",
           "archived",
@@ -80,7 +80,13 @@
           "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
           "entrypoint": { "type": "string", "enum": ["template/main.tex", "main.tex"] },
           "schemaPath": { "type": ["string", "null"] },
-          "previewUrl": { "type": ["string", "null"] },
+          "previewImages": {
+            "type": "array",
+            "maxItems": 6,
+            "uniqueItems": true,
+            "description": "Ordered preview frames, starting with page 1.",
+            "items": { "type": "string", "format": "uri", "pattern": "^https://" }
+          },
           "license": { "type": "string", "minLength": 1 },
           "stars": { "type": "integer", "minimum": 0 },
           "archived": { "type": "boolean" },

@@ -22,13 +22,18 @@ For example, `https://github.com/Litho-MD/template-uet-thesis` becomes `io.githu
 | `LICENSE` | Yes | Standard license file (e.g. `LICENSE`, `LICENSE.md`, or GitHub-detected license). |
 | `schema.json` | Optional | Frontmatter `fields`, Tier-3 `shortcodes`, and optional `packages`; must match [`schemas/schema.schema.json`](schemas/schema.schema.json). |
 | `preview.png` | Recommended | Rendered page-1 preview image (`.png`, `.jpg`/`.jpeg`, or `.webp`, up to 10 MB). |
+| `preview-2.png`, `preview-3.png`, … | Optional | Additional rendered page previews, numbered in order. Up to 6 frames total; same formats and size limit as `preview.png`. |
 | `examples/*.md` | Recommended | Sample Litho Markdown document(s) demonstrating the template. |
+
+### Multiple previews
+
+`preview.png` stays the primary thumbnail. Add `preview-2.png`, `preview-3.png`, etc. for extra pages (up to 6 frames). On approval, every detected frame is pinned to the reviewed commit SHA in `registry.json` as one ordered `previewImages` array, starting with page 1. Invalid images, oversized files, and symlinks escaping the repository root are rejected by validation.
 
 ### Example `manifest.json`
 
 ```json
 {
-  "$schema": "https://lithomd.tech/schemas/manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/Litho-MD/litho-registry/main/schemas/manifest.schema.json",
   "name": "My Technical Report",
   "version": "1.0.0",
   "description": "Clean technical report template with callouts and syntax-highlighted code."

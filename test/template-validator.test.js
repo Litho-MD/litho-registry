@@ -17,7 +17,7 @@ const TINY_PNG = Buffer.from([
 test("validateManifestObject enforces canonical Litho manifest schema", () => {
   assert.deepEqual(
     validateManifestObject({
-      $schema: "https://lithomd.tech/schemas/manifest.schema.json",
+      $schema: "https://raw.githubusercontent.com/Litho-MD/litho-registry/main/schemas/manifest.schema.json",
       name: "Clean Report",
       version: "1.2.3-beta.1",
       description: "A clean report template.",
@@ -91,24 +91,29 @@ test("validateTemplateDirectory validates complete template packages and rejects
     await writeFile(join(dir, "README.md"), "# Demo Technical Notes\n");
     await writeFile(join(dir, "LICENSE"), "MIT License\n");
     await writeFile(join(dir, "preview.png"), TINY_PNG);
+    await writeFile(join(dir, "preview-2.png"), TINY_PNG);
+    await writeFile(join(dir, "preview-3.png"), TINY_PNG);
 
     const ok = await validateTemplateDirectory(dir, { repoLicense: "MIT" });
     assert.equal(ok.valid, true, ok.errors.join("; "));
     assert.equal(ok.metadata.entrypoint, "template/main.tex");
     assert.equal(ok.metadata.schemaPath, "schema.json");
     assert.equal(ok.metadata.previewFile, "preview.png");
+    assert.deepEqual(ok.metadata.previewFiles, ["preview.png", "preview-2.png", "preview-3.png"]);
     assert.equal(ok.metadata.license, "MIT");
     assert.deepEqual(ok.metadata.packages, ["geometry", "hyperref"]);
     assert.deepEqual(ok.metadata.fields, ["show_toc", "title"]);
     assert.deepEqual(ok.metadata.shortcodes, ["summary"]);
 
-    // Corrupt preview.png & remove {{body}}
+    // Corrupt preview images & remove {{body}}
     await writeFile(join(dir, "preview.png"), "not-a-png");
+    await writeFile(join(dir, "preview-3.png"), "not-a-png");
     await writeFile(join(dir, "template", "main.tex"), "\\documentclass{article}\\begin{document}\\end{document}");
     const broken = await validateTemplateDirectory(dir, { repoLicense: "MIT" });
     assert.equal(broken.valid, false);
     assert.ok(broken.errors.some((e) => e.includes("{{body}}")));
     assert.ok(broken.errors.some((e) => e.includes("preview.png")));
+    assert.ok(broken.errors.some((e) => e.includes("preview-3.png")));
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

@@ -260,9 +260,8 @@ async function main() {
   // 7. Upsert into registry.json.
   const now = new Date().toISOString();
   const meta = templateResult.metadata;
-  const previewUrl = meta.previewFile
-    ? `https://raw.githubusercontent.com/${repoMeta.fullName}/${reviewed.commit}/${meta.previewFile}`
-    : null;
+  const previewBase = `https://raw.githubusercontent.com/${repoMeta.fullName}/${reviewed.commit}/`;
+  const previewImages = (meta.previewFiles ?? []).map((file) => `${previewBase}${file}`);
 
   const entry = {
     id: repoMeta.templateId,
@@ -278,7 +277,7 @@ async function main() {
     commit: reviewed.commit,
     entrypoint: meta.entrypoint,
     schemaPath: meta.schemaPath,
-    previewUrl,
+    previewImages,
     license: meta.license,
     stars: repoMeta.stars,
     archived: repoMeta.archived,
@@ -310,6 +309,7 @@ async function main() {
     template_version: entry.version,
     submission_repo: entry.repo,
     approved_commit: entry.commit,
+    preview_count: (meta.previewFiles ?? []).length,
     baseline_comment_id: latestBaseline.id,
   });
 

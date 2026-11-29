@@ -1,5 +1,5 @@
 {
-  "$schema": "https://lithomd.tech/schemas/registry.schema.json",
+  "$schema": "https://raw.githubusercontent.com/Litho-MD/litho-registry/main/schemas/registry.schema.json",
   "schemaVersion": 1,
   "updatedAt": "2026-11-28T18:05:32.746Z",
   "categories": [
@@ -47,10 +47,12 @@
       "repoUrl": "https://github.com/Litho-MD/template-default",
       "owner": "Litho-MD",
       "defaultBranch": "main",
-      "commit": "4949c2c4215f6e6c49f681a8b1ce9b165fa37178",
+      "commit": "9c60d76ed37527111031885cd5c0ea7890ea298a",
       "entrypoint": "template/main.tex",
       "schemaPath": null,
-      "previewUrl": "https://raw.githubusercontent.com/Litho-MD/template-default/4949c2c4215f6e6c49f681a8b1ce9b165fa37178/preview.png",
+      "previewImages": [
+        "https://raw.githubusercontent.com/Litho-MD/template-default/9c60d76ed37527111031885cd5c0ea7890ea298a/preview.png"
+      ],
       "license": "MIT",
       "stars": 0,
       "archived": false,
@@ -88,7 +90,7 @@
       "submissionIssue": 3,
       "verification": {
         "status": "verified",
-        "commit": "4949c2c4215f6e6c49f681a8b1ce9b165fa37178",
+        "commit": "9c60d76ed37527111031885cd5c0ea7890ea298a",
         "scannedAt": "2026-11-28T18:00:37.810Z",
         "baselineVersion": 1,
         "outcome": "passed",
@@ -112,10 +114,14 @@
       "repoUrl": "https://github.com/Litho-MD/template-notes",
       "owner": "Litho-MD",
       "defaultBranch": "main",
-      "commit": "3474019bf98751cd45186a9436e86dc961da6ca9",
+      "commit": "b36ef08ebe6b9b7d2b9e8bb8ab0226ab3a61bcf6",
       "entrypoint": "template/main.tex",
       "schemaPath": "schema.json",
-      "previewUrl": "https://raw.githubusercontent.com/Litho-MD/template-notes/3474019bf98751cd45186a9436e86dc961da6ca9/preview.png",
+      "previewImages": [
+        "https://raw.githubusercontent.com/Litho-MD/template-notes/b36ef08ebe6b9b7d2b9e8bb8ab0226ab3a61bcf6/preview.png",
+        "https://raw.githubusercontent.com/Litho-MD/template-notes/b36ef08ebe6b9b7d2b9e8bb8ab0226ab3a61bcf6/preview-2.png",
+        "https://raw.githubusercontent.com/Litho-MD/template-notes/b36ef08ebe6b9b7d2b9e8bb8ab0226ab3a61bcf6/preview-3.png"
+      ],
       "license": "MIT",
       "stars": 0,
       "archived": false,
@@ -170,7 +176,7 @@
       "submissionIssue": 4,
       "verification": {
         "status": "verified",
-        "commit": "3474019bf98751cd45186a9436e86dc961da6ca9",
+        "commit": "b36ef08ebe6b9b7d2b9e8bb8ab0226ab3a61bcf6",
         "scannedAt": "2026-11-28T18:05:32.736Z",
         "baselineVersion": 1,
         "outcome": "passed",
@@ -195,10 +201,14 @@
       "repoUrl": "https://github.com/Litho-MD/template-uet-thesis",
       "owner": "Litho-MD",
       "defaultBranch": "main",
-      "commit": "6c7ad8bd586d22213151b69b30db3c913c1fa0fb",
+      "commit": "92c231bbbfaa17afd77c0a13d01274d3234a4109",
       "entrypoint": "template/main.tex",
       "schemaPath": "schema.json",
-      "previewUrl": "https://raw.githubusercontent.com/Litho-MD/template-uet-thesis/6c7ad8bd586d22213151b69b30db3c913c1fa0fb/preview.png",
+      "previewImages": [
+        "https://raw.githubusercontent.com/Litho-MD/template-uet-thesis/92c231bbbfaa17afd77c0a13d01274d3234a4109/preview.png",
+        "https://raw.githubusercontent.com/Litho-MD/template-uet-thesis/92c231bbbfaa17afd77c0a13d01274d3234a4109/preview-2.png",
+        "https://raw.githubusercontent.com/Litho-MD/template-uet-thesis/92c231bbbfaa17afd77c0a13d01274d3234a4109/preview-3.png"
+      ],
       "license": "MIT",
       "stars": 0,
       "archived": false,
@@ -264,7 +274,7 @@
       "submissionIssue": 2,
       "verification": {
         "status": "verified",
-        "commit": "6c7ad8bd586d22213151b69b30db3c913c1fa0fb",
+        "commit": "92c231bbbfaa17afd77c0a13d01274d3234a4109",
         "scannedAt": "2026-11-28T17:27:57.195Z",
         "baselineVersion": 1,
         "outcome": "passed",

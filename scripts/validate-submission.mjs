@@ -72,7 +72,7 @@ function renderValidationSuccess({
     `- **Reviewed commit:** \`${commit}\``,
     `- **Entrypoint:** \`${meta.entrypoint}\``,
     `- **Schema:** ${meta.schemaPath ? `\`${meta.schemaPath}\`` : "_None_"}`,
-    `- **Preview:** ${meta.previewFile ? `\`${meta.previewFile}\`` : "_None_"}`,
+    `- **Previews (${(meta.previewFiles ?? []).length}):** ${meta.previewFiles?.length ? meta.previewFiles.map((file) => `\`${file}\``).join(", ") : "_None_"}`,
     `- **License:** \`${meta.license}\``,
   ];
 
