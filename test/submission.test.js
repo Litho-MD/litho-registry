@@ -15,7 +15,7 @@ import {
 const ROOT = resolve(import.meta.dirname, "..");
 
 function buildSubmissionBody({
-  repo = "https://github.com/Litho-MD/template-uet-thesis",
+  repo = "https://github.com/litho-md/template-uet-thesis",
   category = "Academic & Thesis",
   tags = "academic, thesis, report",
   suggestedTag = "_No response_",
@@ -51,7 +51,7 @@ function buildSubmissionBody({
 
 function buildUpdateBody({
   templateId = "io.github.litho-md.template-uet-thesis",
-  repo = "https://github.com/Litho-MD/template-uet-thesis",
+  repo = "https://github.com/litho-md/template-uet-thesis",
   commit = "_No response_",
   notes = "Updated title page margins.",
   checklist = UPDATE_CHECKLIST,
@@ -80,11 +80,11 @@ function buildUpdateBody({
 }
 
 test("parseGitHubRepository normalizes valid GitHub URLs and rejects invalid ones", () => {
-  const parsed = parseGitHubRepository("https://github.com/Litho-MD/template-uet-thesis.git");
-  assert.equal(parsed.owner, "Litho-MD");
+  const parsed = parseGitHubRepository("https://github.com/litho-md/template-uet-thesis.git");
+  assert.equal(parsed.owner, "litho-md");
   assert.equal(parsed.repo, "template-uet-thesis");
-  assert.equal(parsed.fullName, "Litho-MD/template-uet-thesis");
-  assert.equal(parsed.repoUrl, "https://github.com/Litho-MD/template-uet-thesis");
+  assert.equal(parsed.fullName, "litho-md/template-uet-thesis");
+  assert.equal(parsed.repoUrl, "https://github.com/litho-md/template-uet-thesis");
   assert.equal(parsed.templateId, "io.github.litho-md.template-uet-thesis");
 
   assert.throws(() => parseGitHubRepository("http://github.com/a/b"), /https:\/\//);

@@ -9,7 +9,7 @@ body:
       value: |
         Thanks for contributing to the Litho template ecosystem. Keep your template source, examples, preview image, and documentation in your own public GitHub repository.
 
-        Before submitting, review [`SUBMISSION.md`](https://github.com/Litho-MD/litho-registry/blob/main/SUBMISSION.md) to verify your `manifest.json`, optional `schema.json`, LaTeX entrypoint (`{{body}}`), and vetted package usage.
+        Before submitting, review [`SUBMISSION.md`](https://github.com/litho-md/litho-registry/blob/main/SUBMISSION.md) to verify your `manifest.json`, optional `schema.json`, LaTeX entrypoint (`{{body}}`), and vetted package usage.
 
   - type: input
     id: repository

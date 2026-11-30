@@ -10,7 +10,7 @@ Every Litho template is uniquely identified by its canonical GitHub reverse-DNS 
 https://github.com/<owner>/<repo>  ->  io.github.<owner>.<repo>   (lowercased)
 ```
 
-For example, `https://github.com/Litho-MD/template-uet-thesis` becomes `io.github.litho-md.template-uet-thesis`.
+For example, `https://github.com/litho-md/template-uet-thesis` becomes `io.github.litho-md.template-uet-thesis`.
 
 ## 2. Required Repository Files
 
@@ -33,7 +33,7 @@ For example, `https://github.com/Litho-MD/template-uet-thesis` becomes `io.githu
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/Litho-MD/litho-registry/main/schemas/manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/litho-md/litho-registry/main/schemas/manifest.schema.json",
   "name": "My Technical Report",
   "version": "1.0.0",
   "description": "Clean technical report template with callouts and syntax-highlighted code."
@@ -45,13 +45,13 @@ For example, `https://github.com/Litho-MD/template-uet-thesis` becomes `io.githu
 Every `.tex`, `.sty`, `.cls` file and every `schema.json` template string (`shortcodes.*.latex_template`, `fields.*.item_template`, `fields.*.separator`) is statically scanned without executing code:
 
 - **Forbidden LaTeX primitives (blocking)**: `\write18`, `\ShellEscape`, piped `\input{|...}` / `\include{|...}`, arbitrary file I/O (`\openin`, `\openout`, `\newwrite`, `\newread`), arbitrary Lua (`\directlua`, `\latelua`), and dynamic `\catcode` mutation.
-- **Vetted CTAN package allowlist (blocking)**: All `\usepackage{...}` declarations and `schema.json` `packages` must belong to Litho's vetted package allowlist (see `VETTED_PACKAGES` in [`scripts/security-baseline.mjs`](scripts/security-baseline.mjs), mirrored from `Litho-MD/litho`).
+- **Vetted CTAN package allowlist (blocking)**: All `\usepackage{...}` declarations and `schema.json` `packages` must belong to Litho's vetted package allowlist (see `VETTED_PACKAGES` in [`scripts/security-baseline.mjs`](scripts/security-baseline.mjs), mirrored from `litho-md/litho`).
 - **Path safety (blocking)**: Symlinks or paths escaping the repository root are rejected.
 - **Executable/script files (review-required)**: Bundled scripts or binaries (e.g. `.sh`, `.py`, `.js`, `.ps1`, `.exe`) flag the submission with `security-review-required` for manual maintainer inspection.
 
 ## 4. Taxonomy
 
-When filling out the [submission form](https://github.com/Litho-MD/litho-registry/issues/new?template=submit-template.yml):
+When filling out the [submission form](https://github.com/litho-md/litho-registry/issues/new?template=submit-template.yml):
 
 - Choose **1 Category** from the dropdown list.
 - Choose **1 to 4 Tags** from the dropdown list (submissions with more than 4 tags are rejected).

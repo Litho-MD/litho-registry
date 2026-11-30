@@ -10,7 +10,7 @@ import { ALLOWED_CATEGORIES, ALLOWED_TAGS } from "../scripts/submission.mjs";
 
 function makeEmptyRegistry() {
   return {
-    $schema: "https://raw.githubusercontent.com/Litho-MD/litho-registry/main/schemas/registry.schema.json",
+    $schema: "https://raw.githubusercontent.com/litho-md/litho-registry/main/schemas/registry.schema.json",
     schemaVersion: 1,
     updatedAt: "2026-11-27T11:30:00.000Z",
     categories: [...ALLOWED_CATEGORIES],
@@ -69,8 +69,8 @@ test("repository registry.json is valid and matches taxonomy constants", async (
 
 test("upsertTemplateEntry sorts deterministically and preserves addedAt on update", () => {
   const base = makeEmptyRegistry();
-  const entryB = makeEntry("io.github.litho-md.template-uet-thesis", "Litho-MD/template-uet-thesis", "1.0.0");
-  const entryA = makeEntry("io.github.litho-md.template-kids-physics", "Litho-MD/template-kids-physics", "1.0.0");
+  const entryB = makeEntry("io.github.litho-md.template-uet-thesis", "litho-md/template-uet-thesis", "1.0.0");
+  const entryA = makeEntry("io.github.litho-md.template-kids-physics", "litho-md/template-kids-physics", "1.0.0");
 
   let next = upsertTemplateEntry(base, entryB, { now: "2026-11-27T12:00:00.000Z" });
   next = upsertTemplateEntry(next, entryA, { now: "2026-11-27T12:05:00.000Z" });
@@ -89,12 +89,12 @@ test("upsertTemplateEntry sorts deterministically and preserves addedAt on updat
 
 test("previewImages requires an ordered list of https frames", () => {
   const base = makeEmptyRegistry();
-  const entry = makeEntry("io.github.litho-md.template-notes", "Litho-MD/template-notes");
+  const entry = makeEntry("io.github.litho-md.template-notes", "litho-md/template-notes");
   const commit = entry.commit;
   const frames = [
-    `https://raw.githubusercontent.com/Litho-MD/template-notes/${commit}/preview.png`,
-    `https://raw.githubusercontent.com/Litho-MD/template-notes/${commit}/preview-2.png`,
-    `https://raw.githubusercontent.com/Litho-MD/template-notes/${commit}/preview-3.png`,
+    `https://raw.githubusercontent.com/litho-md/template-notes/${commit}/preview.png`,
+    `https://raw.githubusercontent.com/litho-md/template-notes/${commit}/preview-2.png`,
+    `https://raw.githubusercontent.com/litho-md/template-notes/${commit}/preview-3.png`,
   ];
 
   const withFrames = upsertTemplateEntry(base, { ...entry, previewImages: frames });
@@ -117,7 +117,7 @@ test("previewImages requires an ordered list of https frames", () => {
     ...entry,
     previewImages: Array.from(
       { length: 7 },
-      (_, i) => `https://raw.githubusercontent.com/Litho-MD/template-notes/${commit}/preview-${i + 1}.png`,
+      (_, i) => `https://raw.githubusercontent.com/litho-md/template-notes/${commit}/preview-${i + 1}.png`,
     ),
   });
   assert.ok(validateRegistryObject(tooMany).some((e) => e.includes("at most 6")));
@@ -125,7 +125,7 @@ test("previewImages requires an ordered list of https frames", () => {
 
 test("delistTemplateEntry removes template and prevents re-listing retired IDs", () => {
   const base = makeEmptyRegistry();
-  const entry = makeEntry("io.github.litho-md.template-uet-thesis", "Litho-MD/template-uet-thesis");
+  const entry = makeEntry("io.github.litho-md.template-uet-thesis", "litho-md/template-uet-thesis");
   const listed = upsertTemplateEntry(base, entry, { now: "2026-11-27T12:00:00.000Z" });
 
   const delisted = delistTemplateEntry(listed, entry.id, { retireId: true, now: "2026-11-28T00:00:00.000Z" });

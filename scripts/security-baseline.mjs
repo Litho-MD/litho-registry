@@ -6,7 +6,7 @@ export const SECURITY_BASELINE_VERSION = 1;
 export const SECURITY_BASELINE_MARKER_PREFIX = `<!-- litho-security-baseline:v${SECURITY_BASELINE_VERSION} `;
 
 // Vetted CTAN packages permitted in declarative Litho templates.
-// Mirrors `VETTED_PACKAGES` in Litho-MD/litho (`packages/core/validator/validator.py`).
+// Mirrors `VETTED_PACKAGES` in litho-md/litho (`packages/core/validator/validator.py`).
 export const VETTED_PACKAGES = Object.freeze(new Set([
   "adjustbox",
   "amscd",

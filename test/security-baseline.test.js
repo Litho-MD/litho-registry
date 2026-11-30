@@ -69,7 +69,7 @@ test("runSecurityBaseline classifies clean, review-required, and blocking templa
     // Round-trip report comment marker
     const commit = "b".repeat(40);
     const md = formatSecurityBaselineReport(clean, {
-      repo: "Litho-MD/template-demo",
+      repo: "litho-md/template-demo",
       templateId: "io.github.litho-md.template-demo",
       commit,
     });

@@ -17,7 +17,7 @@ const TINY_PNG = Buffer.from([
 test("validateManifestObject enforces canonical Litho manifest schema", () => {
   assert.deepEqual(
     validateManifestObject({
-      $schema: "https://raw.githubusercontent.com/Litho-MD/litho-registry/main/schemas/manifest.schema.json",
+      $schema: "https://raw.githubusercontent.com/litho-md/litho-registry/main/schemas/manifest.schema.json",
       name: "Clean Report",
       version: "1.2.3-beta.1",
       description: "A clean report template.",
