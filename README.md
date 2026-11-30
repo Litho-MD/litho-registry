@@ -1,16 +1,17 @@
 <p align="center">
-  <img src="https://lithomd.tech/litho-icon.svg" alt="Litho" width="88">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/banner.svg?title=Litho%20Template%20Registry&amp;tagline=Curated%20declarative%20LaTeX%20templates&amp;kicker=REGISTRY&amp;theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://lithomd.tech/api/svg/banner.svg?title=Litho%20Template%20Registry&amp;tagline=Curated%20declarative%20LaTeX%20templates&amp;kicker=REGISTRY">
+    <img src="https://lithomd.tech/api/svg/banner.svg?title=Litho%20Template%20Registry&amp;tagline=Curated%20declarative%20LaTeX%20templates&amp;kicker=REGISTRY" alt="Litho Template Registry — Curated declarative LaTeX templates">
+  </picture>
 </p>
 
-<h1 align="center">Litho Template Registry</h1>
-
 <p align="center">
-  <strong>Write Markdown. Publish LaTeX-grade PDFs.</strong><br />
-  <a href="https://lithomd.tech">Website</a> ·
-  <a href="https://docs.lithomd.tech">Docs</a> ·
-  <a href="https://editor.lithomd.tech">Editor</a> ·
-  <a href="https://download.lithomd.tech">Download</a> ·
-  <a href="https://marketplace.lithomd.tech">Marketplace</a>
+  <a href="https://lithomd.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/button.svg?label=Website&amp;num=01&amp;theme=dark"><img src="https://lithomd.tech/api/svg/button.svg?label=Website&amp;num=01" alt="Litho Website"></picture></a>
+  <a href="https://docs.lithomd.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/button.svg?label=Docs&amp;num=02&amp;theme=dark"><img src="https://lithomd.tech/api/svg/button.svg?label=Docs&amp;num=02" alt="Litho Docs"></picture></a>
+  <a href="https://editor.lithomd.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/button.svg?label=Editor&amp;num=03&amp;theme=dark"><img src="https://lithomd.tech/api/svg/button.svg?label=Editor&amp;num=03" alt="Litho Editor"></picture></a>
+  <a href="https://download.lithomd.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/button.svg?label=Download&amp;num=04&amp;theme=dark"><img src="https://lithomd.tech/api/svg/button.svg?label=Download&amp;num=04" alt="Litho Download"></picture></a>
+  <a href="https://marketplace.lithomd.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/button.svg?label=Marketplace&amp;num=05&amp;theme=dark"><img src="https://lithomd.tech/api/svg/button.svg?label=Marketplace&amp;num=05" alt="Litho Marketplace"></picture></a>
 </p>
 
 Curated JSON registry (`registry.json`) and automated GitHub issue submission workflows for [Litho](https://lithomd.tech) declarative LaTeX templates.
@@ -66,7 +67,7 @@ Community templates are maintained by third parties in independent repositories.
 
 ## Credits
 
-Issue-driven submission, exact-commit verification, and workflow architecture inspired by [omacom/omarchy-plugin-marketplace](https://github.com/omacom/omarchy-plugin-marketplace).
+Issue-driven submission, exact-commit verification, and registry architecture inspired by [the Omarchy plugin registry](https://plugins.omarchy.org/) ([source](https://github.com/omacom/omarchy-plugin-marketplace)).
 
 ## License
 
